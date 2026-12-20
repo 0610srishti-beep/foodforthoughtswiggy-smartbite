@@ -224,6 +224,6 @@ def generate_ai_reply(message: str, prefs: Preferences, board: dict) -> Optional
         if response.text and response.text.strip():
             return response.text.strip()
     except Exception as e:
-        print("Gemini error type:", type(e).__name__, flush=True)
+        print("Gemini error:", getattr(e, "status", None), getattr(e, "message", "Unknown error"), flush=True)
         return None
     return None
