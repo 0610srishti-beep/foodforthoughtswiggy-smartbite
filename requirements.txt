@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+google-genai
+SQLAlchemy
+PyMySQL
+python-dotenv
+requests

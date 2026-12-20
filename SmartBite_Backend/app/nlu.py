@@ -223,6 +223,7 @@ def generate_ai_reply(message: str, prefs: Preferences, board: dict) -> Optional
         response = client.models.generate_content(model=model, contents=prompt)
         if response.text and response.text.strip():
             return response.text.strip()
-    except Exception:
+    except Exception as e:
+        print("Gemini error:", getattr(e, "status", None), getattr(e, "message", "Unknown error"), flush=True)
         return None
     return None
